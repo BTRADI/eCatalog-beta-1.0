@@ -1996,8 +1996,55 @@ body.dark .back-to-top-btn:hover {
   transform: rotate(-15deg) scale(1.1);
 }
 
-#cart-count {
-  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+/* Badge tetap lingkaran meskipun tombol + ditekan sangat cepat. */
+#cart-btn {
+  position: relative;
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 36px;
+  overflow: visible;
+}
+#cart-count.cart-count-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 22px;
+  min-width: 22px;
+  max-width: 22px;
+  height: 22px;
+  min-height: 22px;
+  max-height: 22px;
+  padding: 0;
+  margin: 0;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f97316;
+  color: #fff;
+  font: 700 11px/1 Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.35px;
+  white-space: nowrap;
+  text-align: center;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.75);
+  pointer-events: none;
+  z-index: 2;
+}
+#cart-count.cart-count-badge[data-compact="true"] {
+  font-size: 9px;
+  letter-spacing: -0.7px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cart-desktop { transition: none; }
 }
 
 .cart-bounce {
@@ -3606,4 +3653,328 @@ body.dark .history-search-input:focus {
   font-size: 1.25rem;
   margin-bottom: 0.4rem;
   opacity: 0.7;
+}
+
+/* Patch revisi audit: status checkout dan cadangan riwayat */
+.wa-checkout-status{font-size:13px;line-height:1.5;color:var(--text-color,#625447);padding:10px;background:#fff6e9;border:1px solid #f0d7b3;border-radius:9px}
+.wa-open-fallback,.wa-finish-btn{display:block;text-align:center;padding:12px;border-radius:10px;font-weight:600;text-decoration:none;margin:8px 0}
+.wa-open-fallback{background:#e3f5e7;color:#116c36}.wa-finish-btn{width:100%;border:1px solid #14964b;background:#fff;color:#137c3c;cursor:pointer}
+.history-backup-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.history-backup-actions button{font-size:12px;padding:7px 10px;border-radius:8px;border:1px solid #c79861;background:#fff8ee;color:#754b22;cursor:pointer}
+.hidden{display:none!important}
+
+
+/* ==========================================
+   FIX KERANJANG v1.2: layout stabil + input jumlah
+   ========================================== */
+#cart-modal { box-sizing: border-box; width: min(94vw, 440px); max-width: 440px; }
+#cart-modal #cart-items { overflow-x: hidden; padding: 2px 4px 4px 0; }
+#cart-modal .cart-product-row {
+  box-sizing: border-box;
+  width: 100%; min-width: 0;
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 12px;
+  background: #f9fafb;
+  border: 1px solid #e9edf2;
+  border-radius: 14px;
+}
+#cart-modal .cart-product-info { display: flex; align-items: center; gap: 10px; min-width: 0; width: 100%; }
+#cart-modal .cart-product-image { width: 44px; height: 44px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
+#cart-modal .cart-product-copy { flex: 1 1 auto; min-width: 0; }
+#cart-modal .cart-product-name { font-size: 0.86rem; font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }
+#cart-modal .cart-product-unit { font-size: 0.73rem; color: #64748b; margin-top: 3px; }
+#cart-modal .cart-product-bottom { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; }
+#cart-modal .cart-qty-controls { flex: 0 0 auto; display: inline-flex; gap: 3px; align-items: center; padding: 4px; border-radius: 12px; }
+#cart-modal .cart-qty-btn { width: 30px; height: 32px; min-width: 30px; border-radius: 9px; flex: 0 0 30px; font-size: 1.1rem; }
+#cart-modal .cart-qty-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+#cart-modal .cart-qty-input {
+  box-sizing: border-box; width: 48px; min-width: 48px; height: 32px;
+  padding: 2px 3px; border: 1px solid transparent; background: transparent;
+  color: #111827; text-align: center; font-weight: 700; font-size: .88rem;
+  border-radius: 8px; font-variant-numeric: tabular-nums;
+  appearance: textfield; -moz-appearance: textfield;
+}
+#cart-modal .cart-qty-input::-webkit-inner-spin-button,
+#cart-modal .cart-qty-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+#cart-modal .cart-qty-input:focus { outline: 2px solid #f97316; outline-offset: 1px; background: #fff; }
+#cart-modal .cart-product-total { display: flex; flex: 1 1 auto; flex-direction: column; align-items: flex-end; min-width: 0; line-height: 1.3; text-align: right; }
+#cart-modal .cart-product-subtotal-label { color: #64748b; font-size: .65rem; }
+#cart-modal .cart-product-total strong { color: #0f172a; font-size: .78rem; white-space: nowrap; }
+#cart-modal .cart-product-remove { flex: 0 0 28px; width: 28px; height: 34px; display: inline-flex; align-items: center; justify-content: center; }
+body.dark #cart-modal .cart-product-row { background: #1e293b; border-color: #334155; }
+body.dark #cart-modal .cart-product-name,
+body.dark #cart-modal .cart-product-total strong,
+body.dark #cart-modal .cart-qty-input { color: #f1f5f9; }
+body.dark #cart-modal .cart-product-unit,
+body.dark #cart-modal .cart-product-subtotal-label { color: #94a3b8; }
+body.dark #cart-modal .cart-qty-input:focus { background: #0f172a; }
+@media (max-width: 380px) {
+  #cart-modal { width: 96vw; padding: 1rem; }
+  #cart-modal .cart-product-row { padding: 10px; gap: 9px; }
+  #cart-modal .cart-product-bottom { gap: 5px; }
+  #cart-modal .cart-qty-btn { width: 26px; min-width: 26px; flex-basis: 26px; }
+  #cart-modal .cart-qty-input { width: 42px; min-width: 42px; }
+  #cart-modal .cart-product-total strong { font-size: .73rem; }
+  #cart-modal .cart-product-remove { width: 24px; flex-basis: 24px; }
+}
+
+#cart-modal .cart-qty-hint { font-size: .72rem; line-height: 1.4; color: #64748b; margin: -2px 0 10px; }
+body.dark #cart-modal .cart-qty-hint { color: #94a3b8; }
+
+
+/* v1.4: HEADER DIPULIHKAN - ikon lokal, layout stabil tanpa Font Awesome */
+header.top, header.scrolled { box-sizing: border-box; }
+header.top > .max-w-6xl, header.scrolled > .max-w-6xl { min-width: 0; gap: 10px; }
+.header-svg { width: 21px; height: 21px; display: block; flex: 0 0 auto; stroke: currentColor; fill: none; }
+.logo-desktop { flex: 0 0 auto; white-space: nowrap; }
+.header-store { width: 23px; height: 23px; color: #f97316; }
+.header-search { width: 16px; height: 16px; }
+.header-heart { color: #ec4899; width: 22px; height: 22px; }
+body.dark .header-heart { color: #fff; }
+.header-cart { width: 22px; height: 22px; }
+.header-actions-desktop { display: flex; align-items: center; flex: 0 0 auto; }
+#search-container { min-width: 0; }
+#search-trigger { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+#darkToggle { flex: 0 0 60px; display: inline-block; }
+#darkToggle .toggle-icon { width: 14px; height: 14px; }
+#wishlist-btn { position: relative; min-width: 28px; min-height: 34px; align-items: center; justify-content: center; }
+#cart-btn { color: inherit; }
+#cart-btn .header-cart { transform: none !important; }
+#cart-count.cart-count-badge { flex: 0 0 22px; }
+@media (min-width: 1024px) {
+  .header-nav-desktop { display: flex !important; align-items: center; gap: clamp(12px,1.5vw,24px); white-space: nowrap; }
+  #wishlist-btn.wishlist-desktop { display: inline-flex !important; }
+}
+@media (max-width: 1023px) {
+  .header-nav-desktop { display: none !important; }
+  #wishlist-btn.wishlist-desktop { display: none !important; }
+}
+@media (max-width: 640px) {
+  header.top, header.scrolled { padding: 6px 8px; }
+  header.top > .max-w-6xl, header.scrolled > .max-w-6xl { padding-left: 4px; padding-right: 4px; gap: 4px; }
+  .logo-desktop .logo-text { font-size: 14px; }
+  .header-store { width: 19px; height: 19px; }
+  #search-container { margin-left: 1px; margin-right: 1px; }
+  #search-trigger { min-width: 34px; width: 34px; padding: 8px; justify-content: center; }
+  #search-trigger span { display: none; }
+  .header-actions-desktop { gap: 8px; }
+  #darkToggle { width: 48px; height: 28px; flex-basis: 48px; }
+  #darkToggle::before { width: 24px; height: 24px; }
+  body.dark #darkToggle::before { transform: translateX(20px); }
+  .hamburger { margin-left: 0; }
+}
+@media (max-width: 360px) {
+  .logo-desktop .logo-text { font-size: 12px; }
+  .header-actions-desktop { gap: 5px; }
+  #darkToggle { width: 44px; flex-basis: 44px; }
+  body.dark #darkToggle::before { transform: translateX(16px); }
+}
+
+
+
+
+/* v1.6: Perbaikan bentuk hati serta hover tematik.
+   SVG menggunakan viewBox 24x24 dan path hati yang valid; tidak memerlukan icon font. */
+#wishlist-btn.wishlist-desktop,
+#cart-btn.cart-desktop {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  flex: 0 0 36px;
+  padding: 0;
+  margin: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+#wishlist-btn .header-svg.header-heart,
+#cart-btn .header-svg.header-cart {
+  display: block;
+  box-sizing: border-box;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  transform: none !important;
+}
+/* Normal: hati pink solid untuk light mode, putih solid untuk dark mode. */
+#wishlist-btn .header-svg.header-heart {
+  overflow: visible;
+  color: #ec4899;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: fill .23s ease, stroke .23s ease, transform .23s ease, filter .23s ease;
+  will-change: auto;
+}
+body.dark #wishlist-btn .header-svg.header-heart { color: #fff; }
+/* Hover/focus: outline pink dengan isi putih di mode terang. */
+body:not(.dark) #wishlist-btn:hover .header-svg.header-heart,
+body:not(.dark) #wishlist-btn:focus-visible .header-svg.header-heart {
+  fill: #fff;
+  stroke: #ec4899;
+  transform: scale(1.08) !important;
+}
+/* Mode gelap: outline putih dengan bagian dalam transparan mengikuti latar gelap. */
+body.dark #wishlist-btn:hover .header-svg.header-heart,
+body.dark #wishlist-btn:focus-visible .header-svg.header-heart {
+  fill: transparent;
+  stroke: #fff;
+  transform: scale(1.08) !important;
+}
+#wishlist-btn:focus-visible, #cart-btn:focus-visible {
+  outline: 2px solid #fb923c;
+  outline-offset: 3px;
+}
+/* Ikon keranjang tetap sesuai referensi v1.5 dan mengikuti tema. */
+#cart-btn .header-svg.header-cart {
+  stroke: none !important;
+  fill: currentColor;
+  color: #1f2937;
+  transition: color .23s ease, transform .23s ease;
+}
+body.dark #cart-btn .header-svg.header-cart { color: #fff; }
+#cart-btn:hover .header-svg.header-cart,
+#cart-btn:focus-visible .header-svg.header-cart {
+  transform: translateY(-2px) !important;
+}
+/* Badge tetap bulat, tidak ikut membesar saat ikon dihover. */
+#wishlist-count.wishlist-count-badge,
+#cart-count.cart-count-badge {
+  position: absolute;
+  top: -4px;
+  right: -5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 18px;
+  min-width: 18px;
+  max-width: 18px;
+  height: 18px;
+  min-height: 18px;
+  max-height: 18px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  font: 700 10px/1 Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.35px;
+  color: #fff;
+  white-space: nowrap;
+  text-align: center;
+  flex: 0 0 18px;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+  box-shadow: none;
+  pointer-events: none;
+  z-index: 2;
+}
+#wishlist-count.wishlist-count-badge { background: #ec4899; }
+#cart-count.cart-count-badge { background: #f97316; }
+#wishlist-count.wishlist-count-badge[data-compact="true"],
+#cart-count.cart-count-badge[data-compact="true"] {
+  font-size: 8px;
+  letter-spacing: -.6px;
+}
+@media (max-width: 1023px) { #wishlist-btn.wishlist-desktop { display: none !important; } }
+@media (min-width: 1024px) { #wishlist-btn.wishlist-desktop { display: inline-flex !important; } }
+@media (prefers-reduced-motion: reduce) {
+  #wishlist-btn .header-svg.header-heart,
+  #cart-btn .header-svg.header-cart { transition: none !important; }
+}
+
+/* ================================================================
+   v1.9 - Ikon hati tanpa animasi; keranjang kembali hover sederhana.
+   Seluruh efek wipe, sapuan latar, dan zoom pada hati dihapus.
+   ================================================================ */
+#wishlist-btn.wishlist-desktop,
+#cart-btn.cart-desktop {
+  background: transparent;
+  transform: none !important;
+  animation: none !important;
+}
+#wishlist-btn.wishlist-desktop::before,
+#cart-btn.cart-desktop::before { content: none !important; }
+/* Hati tetap solid pada hover, fokus, dan klik. */
+#wishlist-btn .header-svg.header-heart,
+body:not(.dark) #wishlist-btn:is(:hover,:focus-visible) .header-svg.header-heart {
+  color: #ec4899;
+  fill: currentColor !important;
+  stroke: currentColor !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+  filter: none !important;
+}
+body.dark #wishlist-btn .header-svg.header-heart,
+body.dark #wishlist-btn:is(:hover,:focus-visible) .header-svg.header-heart {
+  color: #ffffff;
+  fill: currentColor !important;
+  stroke: currentColor !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+  filter: none !important;
+}
+/* Keranjang: hover halus seperti versi sederhana, badge tidak bergerak. */
+#cart-btn .header-svg.header-cart {
+  transition: transform 230ms ease !important;
+  transform: translateY(0) !important;
+}
+#cart-btn:is(:hover,:focus-visible) .header-svg.header-cart {
+  transform: translateY(-2px) !important;
+}
+#wishlist-count.wishlist-count-badge,
+#cart-count.cart-count-badge {
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #cart-btn .header-svg.header-cart { transition: none !important; }
+}
+
+
+/* ================================================================
+   v2.0 - Rotasi ikon keranjang smooth sesuai referensi pengguna.
+   Hanya ikon yang berputar, BUKAN tombol atau badge jumlahnya.
+   Rotasi maksimum -15deg, otomatis kembali saat pointer keluar.
+   ================================================================ */
+#cart-btn.cart-desktop {
+  transform: none !important;
+  animation: none !important;
+}
+#cart-btn.cart-desktop:hover,
+#cart-btn.cart-desktop:focus-visible {
+  transform: none !important;
+}
+#cart-btn .header-svg.header-cart {
+  transform: rotate(0deg) scale(1) !important;
+  transform-origin: 50% 55%;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: transform;
+}
+#cart-btn:is(:hover, :focus-visible) .header-svg.header-cart {
+  transform: rotate(-15deg) scale(1.07) !important;
+}
+#cart-count.cart-count-badge {
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #cart-btn .header-svg.header-cart {
+    transition: none !important;
+    will-change: auto;
+  }
 }

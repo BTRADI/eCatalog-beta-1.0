@@ -26,7 +26,7 @@
 <!-- Notifikasi -->
 <div id="notif" class="notif text-sm">Berhasiil ditambahkan ke keranjang</div>
 <div id="copied" class="copied-badge">Nomor disalin</div>
-<div id="sent" class="sent-badge">Pesanan terkirim</div>
+<div id="sent" class="sent-badge">Pesanan dicatat</div>
 <div id="login-success-badge" class="login-success-badge">Berhasil Login!</div>
 
 <!-- === HEADER === -->
@@ -36,7 +36,7 @@
     <div class="flex items-center gap-6">
       <!-- Logo (Desktop & Mobile) -->
       <div class="flex items-center gap-2 logo-desktop">
-        <i class="fas fa-store text-2xl text-orange-500"></i>
+        <svg class="header-svg header-store" xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M3 10V21h18V10"/><path d="M2 7l2-4h16l2 4v3a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0V7Z"/><path d="M9 21v-7h6v7"/></svg>
         <span class="logo-text font-semibold text-lg">eCatalog</span>
       </div>
       <!-- Navigasi Desktop (Hanya terlihat di layar > 1024px) -->
@@ -51,8 +51,8 @@
     <!-- Tengah: Search Trigger -->
     <div id="search-container" class="flex-1 flex justify-center mx-4">
       <div class="search-trigger-wrapper"> <!-- FIX: Wrapper for scale animation -->
-        <div id="search-trigger" class="search-trigger">
-          <i class="fas fa-search"></i>
+        <div id="search-trigger" class="search-trigger" role="button" tabindex="0" aria-label="Cari produk">
+          <svg class="header-svg header-search" xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
           <span>Cari produk anda...</span>
         </div>
       </div>
@@ -61,22 +61,22 @@
     <!-- Kanan: Dark Mode, Wishlist, Cart (Desktop) & Hamburger (Mobile) -->
     <div class="flex gap-4 items-center header-actions-desktop">
       <!-- Tombol Dark Mode (Desktop) -->
-      <button id="darkToggle" class="toggle-switch dark-mode-desktop">
-        <i class="toggle-icon sun-icon fas fa-sun"></i>
-        <i class="toggle-icon moon-icon fas fa-moon"></i>
+      <button id="darkToggle" type="button" class="toggle-switch dark-mode-desktop" aria-label="Ganti tema tampilan" title="Mode terang / gelap">
+        <svg class="header-svg toggle-icon sun-icon" xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="header-svg toggle-icon moon-icon" xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
       </button>
       <!-- Wishlist (Desktop - Sembunyi di <1024px) -->
       <button id="wishlist-btn" class="relative wishlist-desktop hidden lg:block" aria-label="Buka Wishlist">
-        <i class="fas fa-heart text-xl"></i>
-        <span class="absolute -top-2 -right-2 text-xs bg-pink-500 text-white rounded-full px-1.5" id="wishlist-count">0</span>
+        <svg class="header-svg header-heart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg>
+        <span class="wishlist-count-badge" id="wishlist-count">0</span>
       </button>
       <!-- Cart (Desktop) -->
       <button id="cart-btn" class="relative cart-desktop" aria-label="Buka Keranjang">
-        <i class="fas fa-shopping-cart text-xl"></i>
-        <span class="absolute -top-2 -right-2 text-xs bg-orange-500 text-white rounded-full px-1.5" id="cart-count">0</span>
+        <svg class="header-svg header-cart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M528.12 301.319l47.273-208A24 24 0 0 0 552 64H128L118.81 19.41A24 24 0 0 0 95.31 0H24A24 24 0 0 0 0 24v16a24 24 0 0 0 24 24h51.79l73.16 355.22A64 64 0 1 0 223.995 448h239.99A64 64 0 1 0 519.23 416H220.2l-6.59-32h290.11a24 24 0 0 0 23.4-18.681z"/></svg>
+        <span class="cart-count-badge" id="cart-count" aria-hidden="true">0</span>
       </button>
       <!-- Tombol Hamburger (Mobile - Muncul di <1024px) -->
-      <div id="hamburger" class="hamburger lg:hidden">
+      <div id="hamburger" class="hamburger lg:hidden" role="button" tabindex="0" aria-label="Buka menu navigasi" aria-controls="mobileMenu" aria-expanded="false">
         <span></span>
         <span></span>
         <span></span>
@@ -229,6 +229,7 @@
 <div id="overlay" aria-hidden="true"></div>
 
 <!-- Modal Keranjang -->
+<!-- Pembatasan kode promo di client tidak bisa menjadi kontrol keamanan; verifikasi di backend kelak. -->
 <div id="cart-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cart-title">
   <button class="modal-close-btn" data-modal-id="cart-modal"><i class="fas fa-times"></i></button>
   <div class="modal-header-cart"> <!-- Tambahkan class baru di sini -->
@@ -237,7 +238,8 @@
       <i class="fas fa-trash-alt"></i> Hapus Semua
     </button>
   </div>
-  <div id="cart-items" class="space-y-4 max-h-64 overflow-y-auto mb-4"></div>
+  <p class="cart-qty-hint">Atur jumlah dengan tombol − / + atau ketik langsung angkanya (1–999).</p>
+  <div id="cart-items" class="space-y-4 max-h-64 overflow-y-auto mb-4" aria-live="polite"></div>
 
   <!-- Input Promo Code -->
   <div class="promo-input-container">
@@ -452,6 +454,9 @@
     <button id="confirm-wa-yes" class="flex-1 bg-green-500 text-white py-2 rounded-xl font-semibold hover:bg-green-600">
       <i class="fab fa-whatsapp mr-2"></i>Ya, Kirim WA
     </button>
+<p id="wa-open-status" class="wa-checkout-status" role="status">Membuka WhatsApp tidak otomatis mengirim pesan. Keranjang tetap tersimpan.</p>
+  <a id="wa-fallback-link" class="wa-open-fallback hidden" target="_blank" rel="noopener noreferrer" href="#">Buka WhatsApp secara manual</a>
+  <button id="confirm-wa-finish" type="button" class="wa-finish-btn hidden">Saya sudah mengirim pesan di WhatsApp</button>
     <button class="modal-back-btn" data-modal-id="confirm-wa-modal">
       <i class="fas fa-times mr-1"></i> Batal
     </button>
@@ -632,6 +637,7 @@
 </button>
 
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="fallback-libraries.js"></script>
 <script src="main.js"></script>
 
 </body>

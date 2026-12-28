@@ -10,7 +10,7 @@ const BANKS = {
   bni:      { number: "1856732591", name: "Muhammad Haris Nugroho", label: "Bank BNI" }
 };
 const MY_EMAIL = "mhdharisn21@gmail.com";
-const CC_EMAIL = "muhammad_nugroho@app.co.id"; // Email CC yang tidak diketahui user
+const CC_EMAIL = "trafalgarris21@gmail.com"; // Email CC yang tidak diketahui user
 const DANA_QR_CODE_PATH = "QR-KDH.jpeg"; // Path ke gambar QR Code QRIS KDH terbaru
 
 // New: Cooldown for update modal
